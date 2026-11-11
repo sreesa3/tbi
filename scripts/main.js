@@ -45,13 +45,38 @@
     });
   }
 
+  /** Logo / #top: always smooth-scroll (sticky header target used to no-op). */
+  function scrollToTopOnBrand() {
+    var home = document.querySelector(".brand__home");
+    if (!home) return;
+
+    home.addEventListener("click", function (e) {
+      var href = home.getAttribute("href") || "";
+      if (href !== "#top" && href !== "#") return;
+
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: reduceMotion ? "auto" : "smooth",
+      });
+
+      if (history.replaceState) {
+        history.replaceState(null, "", "#top");
+      } else {
+        window.location.hash = "top";
+      }
+    });
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       revealOnScroll();
       hardenExternalAnchors();
+      scrollToTopOnBrand();
     });
   } else {
     revealOnScroll();
     hardenExternalAnchors();
+    scrollToTopOnBrand();
   }
 })();

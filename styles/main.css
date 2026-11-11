@@ -25,6 +25,20 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keep hash targets below the sticky header (logo + brand row). */
+  scroll-padding-top: 8.25rem;
+}
+
+@media (max-width: 900px) {
+  html {
+    /* Header stacks brand + nav when wrapped. */
+    scroll-padding-top: 11rem;
+  }
+}
+
+/* Logo target: true page top, not under scroll-padding. */
+#top {
+  scroll-margin-top: 0;
 }
 
 body {
