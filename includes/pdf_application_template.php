@@ -129,6 +129,11 @@ function tbi_pdf_application_html(array $data): string
         . $field('Agreed to TBI rules', !empty($app['agreed_rules']) ? 'Yes' : 'No');
 
     $submitted = $e((string) ($app['created_at'] ?? date('Y-m-d H:i:s')));
+    $appId = isset($app['id']) ? (int) $app['id'] : 0;
+    $appNo = $appId > 0
+        ? tbi_application_no($appId, isset($app['created_at']) ? (string) $app['created_at'] : null)
+        : '';
+    $appNoHtml = $appNo !== '' ? $e('Application No. ' . $appNo) : '';
 
     return <<<HTML
 <!DOCTYPE html>
@@ -141,6 +146,7 @@ function tbi_pdf_application_html(array $data): string
   h2 { font-size: 12px; text-align: center; text-transform: uppercase; margin: 12px 0 8px; border-bottom: 1px solid #28245b; padding-bottom: 4px; color: #28245b; }
   h3 { font-size: 11px; margin: 10px 0 4px; color: #28245b; }
   .header { text-align: center; margin-bottom: 10px; }
+  .app-no { font-size: 12px; font-weight: bold; color: #28245b; margin: 6px 0 2px; }
   .sub { font-size: 9px; color: #444; }
   table.fields { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
   table.fields td { border: 1px solid #ccc; padding: 4px 6px; vertical-align: top; }
@@ -162,6 +168,7 @@ function tbi_pdf_application_html(array $data): string
     <div class="sub">Deemed to be University u/s 3 of act 1956 | Accredited with “A” Grade by NAAC</div>
     <div class="sub">Enathur, Kanchipuram, Tamil Nadu - 631 561</div>
     <h1>Application Form for Incubatees</h1>
+    <div class="app-no">{$appNoHtml}</div>
     <div class="sub">KSRF – Technology Business Incubator · Submitted {$submitted}</div>
   </div>
 

@@ -13,12 +13,14 @@ function fail(string $message, array $old): void
 {
     $_SESSION['form_error'] = $message;
     $_SESSION['form_old'] = $old;
-    header('Location: index.php');
+    $demo = isset($_POST['demo']) && (string) $_POST['demo'] === '1';
+    header('Location: index.php' . ($demo ? '?demo=1' : ''));
     exit;
 }
 
 $old = $_POST;
-unset($old['csrf'], $old['website'], $old['agreed_rules'], $old['services']);
+unset($old['csrf'], $old['website'], $old['agreed_rules'], $old['services'], $old['demo']);
+$isDemo = isset($_POST['demo']) && (string) $_POST['demo'] === '1';
 
 if (!tbi_csrf_ok($_POST['csrf'] ?? null)) {
     fail('Your session expired. Please submit again.', $old);
@@ -75,7 +77,7 @@ $ip = tbi_client_ip();
 $pdo = tbi_pdo();
 
 $limit = (int) ($cfg['rate_limit_seconds'] ?? 60);
-if ($ip !== '' && $limit > 0) {
+if (!$isDemo && $ip !== '' && $limit > 0) {
     $st = $pdo->prepare('SELECT created_at FROM applications WHERE ip_address = ? ORDER BY id DESC LIMIT 1');
     $st->execute([$ip]);
     $last = $st->fetchColumn();

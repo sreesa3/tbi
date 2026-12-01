@@ -36,11 +36,41 @@ function tbi_pdo(): PDO
 function tbi_start_session(): void
 {
     if (session_status() !== PHP_SESSION_ACTIVE) {
+        $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || ((string) ($_SERVER['SERVER_PORT'] ?? '') === '443');
         session_start([
+            'use_strict_mode' => true,
             'cookie_httponly' => true,
             'cookie_samesite' => 'Lax',
+            'cookie_secure' => $secure,
         ]);
     }
+}
+
+/** Prevent browsers from caching admin HTML, tokens, or credentials. */
+function tbi_send_no_store_headers(): void
+{
+    header('Cache-Control: no-store, no-cache, must-revalidate, private, max-age=0');
+    header('Pragma: no-cache');
+    header('Expires: 0');
+}
+
+function tbi_admin_logout(): void
+{
+    tbi_start_session();
+    $_SESSION = [];
+    if (ini_get('session.use_cookies')) {
+        $p = session_get_cookie_params();
+        setcookie(session_name(), '', [
+            'expires' => time() - 42000,
+            'path' => $p['path'],
+            'domain' => $p['domain'],
+            'secure' => (bool) $p['secure'],
+            'httponly' => (bool) $p['httponly'],
+            'samesite' => $p['samesite'] ?? 'Lax',
+        ]);
+    }
+    session_destroy();
 }
 
 function tbi_csrf_token(): string
@@ -74,6 +104,22 @@ function tbi_h(?string $value): string
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+/** Human-facing application number, e.g. tbi/2026/4 */
+function tbi_application_no(int $id, ?string $createdAt = null): string
+{
+    if ($id < 1) {
+        return '';
+    }
+    $year = date('Y');
+    if ($createdAt !== null && $createdAt !== '') {
+        $ts = strtotime($createdAt);
+        if ($ts !== false) {
+            $year = date('Y', $ts);
+        }
+    }
+    return 'tbi/' . $year . '/' . $id;
+}
+
 function tbi_client_ip(): string
 {
     $ip = $_SERVER['REMOTE_ADDR'] ?? '';
@@ -95,10 +141,18 @@ function tbi_admin_logged_in(): bool
     return !empty($_SESSION['admin_ok']);
 }
 
+/** Drop admin auth only (keep form CSRF / applicant session). */
+function tbi_clear_admin_login(): void
+{
+    tbi_start_session();
+    unset($_SESSION['admin_ok']);
+}
+
 function tbi_require_admin(): void
 {
+    tbi_send_no_store_headers();
     if (!tbi_admin_logged_in()) {
-        header('Location: login.php');
+        header('Location: login.php', true, 303);
         exit;
     }
 }

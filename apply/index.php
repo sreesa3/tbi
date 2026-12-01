@@ -3,6 +3,8 @@ declare(strict_types=1);
 require dirname(__DIR__) . '/includes/app.php';
 require dirname(__DIR__) . '/includes/demo_application.php';
 tbi_start_session();
+// Leaving / returning to the public apply page ends admin login.
+tbi_clear_admin_login();
 $error = $_SESSION['form_error'] ?? '';
 $old = $_SESSION['form_old'] ?? [];
 unset($_SESSION['form_error'], $_SESSION['form_old']);
@@ -68,6 +70,9 @@ $agreedChecked = !empty($old['agreed_rules']);
           <ul class="nav">
             <li><a href="../index.html">Home</a></li>
             <li><a href="../index.html#apply">How to apply</a></li>
+            <li>
+              <a class="btn btn--outline nav-admin" href="../admin/login.php">Admin</a>
+            </li>
           </ul>
         </nav>
       </div>
@@ -97,6 +102,9 @@ $agreedChecked = !empty($old['agreed_rules']);
 
           <form class="app-form" action="submit.php" method="post" enctype="multipart/form-data" novalidate>
             <input type="hidden" name="csrf" value="<?php echo tbi_h($token); ?>" />
+            <?php if ($demoMode): ?>
+              <input type="hidden" name="demo" value="1" />
+            <?php endif; ?>
             <div class="hp" aria-hidden="true">
               <label>Leave blank <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
             </div>
@@ -356,7 +364,9 @@ $agreedChecked = !empty($old['agreed_rules']);
 
             <div class="cta-row">
               <button type="submit" class="btn btn--solid">Submit application</button>
+              <!--
               <a class="btn btn--outline" href="../assets/docs/application-form.pdf" target="_blank" rel="noopener noreferrer">Download PDF</a>
+              -->
             </div>
           </form>
         </div>
@@ -388,6 +398,18 @@ $agreedChecked = !empty($old['agreed_rules']);
             if (!tpl || !host) return;
             host.appendChild(tpl.content.cloneNode(true));
           });
+        });
+
+        function clearAdmin() {
+          fetch("../admin/clear-session.php", {
+            method: "POST",
+            credentials: "same-origin",
+            cache: "no-store",
+          }).catch(function () {});
+        }
+        clearAdmin();
+        window.addEventListener("pageshow", function (event) {
+          if (event.persisted) clearAdmin();
         });
       })();
     </script>

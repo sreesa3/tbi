@@ -62,6 +62,9 @@ function tbi_generate_application_pdf(PDO $pdo, int $applicationId): string
         throw new RuntimeException('Could not write application PDF.');
     }
 
+    $pdo->prepare('DELETE FROM application_files WHERE application_id = ? AND kind = ?')
+        ->execute([$applicationId, 'application_pdf']);
+
     $fileIns = $pdo->prepare(
         'INSERT INTO application_files (application_id, kind, original_name, stored_name, mime, size_bytes)
          VALUES (?,?,?,?,?,?)'

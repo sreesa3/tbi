@@ -39,25 +39,49 @@ function row(string $label, ?string $value): void
 {
     echo '<p><strong>' . tbi_h($label) . ':</strong> ' . nl2br(tbi_h($value ?? '')) . '</p>';
 }
+
+$appNo = tbi_application_no($id, (string) ($app['created_at'] ?? ''));
+$justUpdated = isset($_GET['updated']) && (string) $_GET['updated'] === '1';
+$token = tbi_csrf_token();
 ?>
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Application #<?php echo $id; ?></title>
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <title><?php echo tbi_h($appNo); ?> | TBI admin</title>
     <link rel="stylesheet" href="../styles/main.css" />
+    <script src="../scripts/admin-guard.js" defer></script>
   </head>
   <body>
     <header class="site-header">
       <div class="container site-header__inner">
         <a href="index.php">All applications</a>
+        <div class="cta-row" style="margin: 0">
+          <a class="btn btn--outline" href="edit.php?id=<?php echo $id; ?>">Edit</a>
+          <form
+            method="post"
+            action="delete.php"
+            style="display: inline; margin: 0"
+            onsubmit="return confirm('Delete <?php echo tbi_h($appNo); ?> permanently? This cannot be undone.');"
+          >
+            <input type="hidden" name="csrf" value="<?php echo tbi_h($token); ?>" />
+            <input type="hidden" name="id" value="<?php echo $id; ?>" />
+            <button type="submit" class="btn btn--danger">Delete</button>
+          </form>
+        </div>
       </div>
     </header>
     <main class="section">
       <div class="container form-wrap">
         <h2><?php echo tbi_h($app['entrepreneur_name']); ?></h2>
+        <?php if ($justUpdated): ?>
+          <p class="note" role="status">Changes saved.</p>
+        <?php endif; ?>
         <?php
+        row('Application No.', $appNo);
         row('Submitted', $app['created_at']);
         row('Email', $app['email']);
         row('Mobile', $app['phone_mobile']);

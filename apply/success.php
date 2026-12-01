@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require dirname(__DIR__) . '/includes/app.php';
 tbi_start_session();
+tbi_clear_admin_login();
 
 $appId = (int) ($_SESSION['last_application_id'] ?? 0);
 $pdfOk = !empty($_SESSION['last_application_pdf']);
@@ -46,11 +47,26 @@ $hasPdf = $pdfOk && $appId > 0 && is_readable(tbi_uploads_dir() . '/' . $appId .
         </div>
         <?php if ($appId > 0 && !$hasPdf): ?>
           <p class="note" style="margin-top: 1.25rem">
-            Your application was saved (ref #<?php echo $appId; ?>). The PDF could not be
+            Your application was saved (<?php echo tbi_h(tbi_application_no($appId)); ?>). The PDF could not be
             generated automatically — TBI can still review your details in the admin panel.
           </p>
         <?php endif; ?>
       </div>
     </main>
+    <script>
+      (function () {
+        function clearAdmin() {
+          fetch("../admin/clear-session.php", {
+            method: "POST",
+            credentials: "same-origin",
+            cache: "no-store",
+          }).catch(function () {});
+        }
+        clearAdmin();
+        window.addEventListener("pageshow", function (event) {
+          if (event.persisted) clearAdmin();
+        });
+      })();
+    </script>
   </body>
 </html>

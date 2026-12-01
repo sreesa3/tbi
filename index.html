@@ -33,26 +33,23 @@
               alt="Sri Chandrasekharendra Saraswathi Viswa Mahavidyalaya"
             />
             <span class="brand__text">
-              <span class="brand__uni">SCSVMV Deemed to be University</span>
-              <span class="brand__name">Technology Business Incubator</span>
+              <span class="brand__name"
+                >Kanchi Shankara Research Foundation — Technology Business
+                Incubator</span
+              >
+              <span class="brand__uni"
+                >Host Institution — SCSVMV Deemed to be University</span
+              >
             </span>
           </a>
-          <a
-            class="brand__parent"
-            href="https://ksrf.in"
-            target="_blank"
-            rel="noopener noreferrer"
-            >A unit of Kanchi Shankara Research Foundation</a
-          >
         </div>
         <nav aria-label="Page sections">
           <ul class="nav">
-            <li><a href="#registrations">Registrations</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#apply">Apply</a></li>
             <li><a href="#contact">Contact</a></li>
-            <!-- <li><a href="#mentors">Mentors</a></li> -->
+            <li><a href="#mentors">Mentors</a></li>
           </ul>
         </nav>
       </div>
@@ -171,13 +168,23 @@
           <aside class="stat-panel reveal" aria-label="Key facts">
             <h3>At a glance</h3>
             <ul class="stat-list">
-              <li>
-                <strong>Open intake</strong>
-                <span>Students, faculty, alumni &amp; general public</span>
+              <li class="stat-list__feature">
+                <div class="stat-list__text">
+                  <strong>Zero fees for startups</strong>
+                  <span>No incubation charges — bring your idea, we cover the rest.</span>
+                </div>
               </li>
               <li>
-                <strong>Focus</strong>
-                <span>Tech startups with social &amp; commercial impact</span>
+                <div class="stat-list__text">
+                  <strong>Open intake</strong>
+                  <span>Students, faculty, alumni &amp; general public</span>
+                </div>
+              </li>
+              <li>
+                <div class="stat-list__text">
+                  <strong>Focus</strong>
+                  <span>Tech startups with social &amp; commercial impact</span>
+                </div>
               </li>
             </ul>
           </aside>
@@ -321,12 +328,12 @@
                 <li>Signed incubate–incubator agreement</li>
               </ul>
               <p class="note">
-                Do not email PAN or Aadhaar. Fill the online form, or download the PDF
-                and submit on paper if TBI asks you to.
+                Do not email PAN or Aadhaar. Fill the online form to apply.
               </p>
               <div class="cta-row" style="margin-top: 1.25rem">
                 <a class="btn btn--solid" href="apply/index.php">Fill application</a>
                 <a class="btn btn--outline" href="apply/index.php?demo=1">Try with demo data</a>
+                <!--
                 <a
                   class="btn btn--outline"
                   href="assets/docs/application-form.pdf"
@@ -334,6 +341,7 @@
                   rel="noopener noreferrer"
                   >Download PDF</a
                 >
+                -->
               </div>
             </div>
           </div>
@@ -376,7 +384,6 @@
         </div>
       </section>
 
-      <!--
       <section class="section" id="mentors" aria-labelledby="mentors-title">
         <div class="container">
           <header class="section__head reveal">
@@ -387,17 +394,49 @@
             </p>
           </header>
           <ul class="mentor-grid reveal">
-            <li>KR Sekar</li>
-            <li>Arun Subramanian</li>
-            <li>Venkatesh Chittur</li>
-            <li>Rajaraman</li>
-            <li>Srinivasa Moorthy</li>
-            <li>Suresh Gurumani</li>
-            <li>Deep Trivedi</li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/hemanthkumarg/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Hemanth Kumar Guruswamy</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/ganesh-chandrasekaran-6b08111/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Ganesh Chandrasekaran</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/bharath-govindaraghavan-734a8119/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Bharath Govindaraghavan</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/balachanderg/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Balachander Govindaraghavan</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/cs-r-anuradha-107b2b80/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >CS R Anuradha</a
+              >
+            </li>
           </ul>
         </div>
       </section>
-      -->
     </main>
 
     <footer class="site-footer">
@@ -417,5 +456,20 @@
     </footer>
 
     <script src="scripts/main.js" defer></script>
+    <script>
+      (function () {
+        function clearAdmin() {
+          fetch("admin/clear-session.php", {
+            method: "POST",
+            credentials: "same-origin",
+            cache: "no-store",
+          }).catch(function () {});
+        }
+        clearAdmin();
+        window.addEventListener("pageshow", function (event) {
+          if (event.persisted) clearAdmin();
+        });
+      })();
+    </script>
   </body>
 </html>
