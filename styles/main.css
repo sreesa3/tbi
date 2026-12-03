@@ -733,10 +733,20 @@ a:hover {
   grid-template-columns: 1.2fr auto;
   gap: 2rem;
   align-items: center;
-  background: var(--navy);
-  color: var(--white);
+  color: #fff;
   padding: clamp(1.5rem, 4vw, 2.25rem);
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-bottom: 4px solid var(--yellow);
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.04) 38%, transparent 55%),
+    linear-gradient(145deg, rgba(40, 36, 91, 0.82), rgba(26, 23, 64, 0.78));
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 14px 36px rgba(26, 23, 64, 0.2);
 }
 
 @media (max-width: 700px) {
@@ -746,7 +756,7 @@ a:hover {
 }
 
 .contact-panel h2 {
-  color: var(--white);
+  color: #fff;
   margin-bottom: 0.35rem;
 }
 
@@ -756,7 +766,8 @@ a:hover {
 
 .contact-panel p {
   margin: 0.35rem 0;
-  opacity: 0.92;
+  color: #fff;
+  opacity: 1;
 }
 
 .contact-panel a {
@@ -782,7 +793,7 @@ a:hover {
 }
 
 .contact-panel a.btn--ghost {
-  color: var(--white);
+  color: #fff;
 }
 
 .contact-panel a.btn--ghost:hover {
@@ -795,6 +806,7 @@ a:hover {
   font-size: 1.15rem;
   font-weight: 700;
   text-transform: uppercase;
+  color: #fff !important;
   margin: 0.75rem 0 0.25rem !important;
   opacity: 1 !important;
 }
@@ -820,6 +832,25 @@ a:hover {
 
 .contact-people .contact-name {
   margin: 0.2rem 0 !important;
+}
+
+.contact-email {
+  margin: 0.85rem 0 0 !important;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.contact-email a {
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.contact-email a:hover {
+  color: #fff;
+  border-bottom-color: #fff;
+  text-decoration: none;
 }
 
 /* Mentors */
@@ -848,8 +879,7 @@ a:hover {
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   color: var(--navy);
   padding: 1rem 1.1rem;
   border-left: 3px solid var(--yellow);
