@@ -883,39 +883,89 @@ a:hover {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.85rem 1rem;
+  gap: 1rem;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   .mentor-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   .mentor-grid {
     grid-template-columns: 1fr;
   }
 }
 
-.mentor-grid li {
+.mentor-card {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  padding: 1.1rem 1.05rem;
+  border-left: 3px solid var(--yellow);
+  background: var(--surface);
+  color: var(--navy);
+}
+
+.mentor-card__photo {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--navy), var(--navy-deep));
+  overflow: hidden;
+}
+
+.mentor-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mentor-card__body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.mentor-card__name {
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.01em;
+  margin: 0;
+  line-height: 1.3;
+  text-transform: none;
   color: var(--navy);
-  padding: 1rem 1.1rem;
-  border-left: 3px solid var(--yellow);
-  background: var(--surface);
 }
 
-.mentor-grid a {
-  color: inherit;
-  text-decoration: none;
+.mentor-card__role,
+.mentor-card__org {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
-.mentor-grid a:hover {
+.mentor-card__link {
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: var(--red);
+  text-decoration: none;
+  width: fit-content;
+}
+
+.mentor-card__link:hover {
   text-decoration: underline;
 }
 
