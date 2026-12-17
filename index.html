@@ -43,7 +43,16 @@
             </span>
           </a>
         </div>
-        <nav aria-label="Page sections">
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Open menu"
+        >
+          <span class="nav-toggle__bars" aria-hidden="true"></span>
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Page sections">
           <ul class="nav">
             <li><a href="#about">About</a></li>
             <li><a href="#services">What you get</a></li>

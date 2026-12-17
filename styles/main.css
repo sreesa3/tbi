@@ -111,8 +111,67 @@ a:hover {
   flex-wrap: wrap;
 }
 
-.site-header__inner > nav {
+.site-nav {
   margin-left: auto;
+}
+
+.nav-toggle {
+  display: none;
+  margin-left: auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid rgba(40, 36, 91, 0.18);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--navy);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-toggle__bars,
+.nav-toggle__bars::before,
+.nav-toggle__bars::after {
+  display: block;
+  width: 1.15rem;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-toggle__bars {
+  position: relative;
+}
+
+.nav-toggle__bars::before,
+.nav-toggle__bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.nav-toggle__bars::before {
+  top: -6px;
+}
+
+.nav-toggle__bars::after {
+  top: 6px;
+}
+
+.site-header.is-nav-open .nav-toggle__bars {
+  background: transparent;
+}
+
+.site-header.is-nav-open .nav-toggle__bars::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.site-header.is-nav-open .nav-toggle__bars::after {
+  top: 0;
+  transform: rotate(-45deg);
 }
 
 .brand {
@@ -214,6 +273,71 @@ a:hover {
   color: var(--white);
 }
 
+@media (max-width: 900px) {
+  .site-header__inner {
+    flex-wrap: nowrap;
+    gap: 0.65rem;
+  }
+
+  .brand {
+    min-width: 0;
+    flex: 1;
+    margin-right: 0;
+  }
+
+  .brand__name {
+    font-size: 0.72rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .brand__uni {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .site-nav {
+    display: none;
+    flex-basis: 100%;
+    width: 100%;
+    margin-left: 0;
+    padding: 0.35rem 0 0.5rem;
+    border-top: 1px solid rgba(40, 36, 91, 0.1);
+  }
+
+  .site-header.is-nav-open .site-header__inner {
+    flex-wrap: wrap;
+  }
+
+  .site-header.is-nav-open .site-nav {
+    display: block;
+  }
+
+  .site-header.is-nav-open .nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .site-header.is-nav-open .nav a {
+    display: block;
+    padding: 0.7rem 0.15rem;
+    border-bottom: 1px solid rgba(40, 36, 91, 0.08);
+    font-size: 0.95rem;
+  }
+
+  .site-header.is-nav-open .nav li:last-child a {
+    border-bottom: 0;
+  }
+}
+
 /* Hero */
 .hero {
   position: relative;
@@ -232,6 +356,8 @@ a:hover {
   overflow: hidden;
   pointer-events: none;
   will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
 }
 
 .hero__bg-media {
@@ -240,6 +366,21 @@ a:hover {
   background: url("../assets/pics/hero-innovation.jpg") center / cover no-repeat;
   filter: blur(3px) brightness(1.12) contrast(1.08) saturate(1.05);
   transform: scale(1.12);
+  transform-origin: left center;
+}
+
+@media (max-width: 700px) {
+  .hero__bg {
+    inset: -48px 0 -24px;
+  }
+
+  .hero__bg-media {
+    background-position: left center;
+    background-size: cover;
+    filter: brightness(1.1) contrast(1.06);
+    transform: scale(1.08);
+    transform-origin: left center;
+  }
 }
 
 .hero::after {
