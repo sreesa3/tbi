@@ -45,29 +45,25 @@
     });
   }
 
-  /** Smooth top→down parallax on the hero background (lerped for mobile). */
+  /** Desktop-only parallax. Mobile uses a static pre-cropped image (no transform). */
   function heroParallax() {
     var bg = document.querySelector(".hero__bg");
     if (!bg) return;
     if (reduceMotion) return;
 
+    var desktop = window.matchMedia("(min-width: 701px)");
     var current = 0;
     var target = 0;
     var running = false;
-    var coarse =
-      window.matchMedia("(pointer: coarse)").matches ||
-      window.matchMedia("(max-width: 700px)").matches;
+    var attached = false;
 
     function measure() {
       var y = window.scrollY || window.pageYOffset || 0;
-      var factor = coarse ? 0.22 : 0.4;
-      var max = coarse ? 56 : 110;
-      target = Math.min(max, y * factor);
+      target = Math.min(110, y * 0.4);
     }
 
     function tick() {
-      var ease = coarse ? 0.12 : 0.18;
-      current += (target - current) * ease;
+      current += (target - current) * 0.18;
       if (Math.abs(target - current) < 0.15) {
         current = target;
         running = false;
@@ -79,6 +75,7 @@
     }
 
     function onScroll() {
+      if (!desktop.matches) return;
       measure();
       if (!running) {
         running = true;
@@ -86,9 +83,26 @@
       }
     }
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    onScroll();
+    function syncMode() {
+      if (desktop.matches) {
+        bg.classList.add("is-parallax");
+        if (!attached) {
+          window.addEventListener("scroll", onScroll, { passive: true });
+          attached = true;
+        }
+        onScroll();
+      } else {
+        bg.classList.remove("is-parallax");
+        bg.style.transform = "";
+        current = 0;
+        target = 0;
+        running = false;
+      }
+    }
+
+    desktop.addEventListener("change", syncMode);
+    window.addEventListener("resize", syncMode, { passive: true });
+    syncMode();
   }
 
   /** Mobile hamburger menu for the site nav. */
