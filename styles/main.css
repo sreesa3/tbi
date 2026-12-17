@@ -26,13 +26,13 @@
 html {
   scroll-behavior: smooth;
   /* Keep hash targets below the sticky header (logo + brand row). */
-  scroll-padding-top: 8.25rem;
+  scroll-padding-top: 6.25rem;
 }
 
 @media (max-width: 900px) {
   html {
     /* Header stacks brand + nav when wrapped. */
-    scroll-padding-top: 11rem;
+    scroll-padding-top: 9rem;
   }
 }
 
@@ -107,7 +107,7 @@ a:hover {
   align-items: center;
   justify-content: flex-start;
   gap: 1rem;
-  padding: 0.85rem 0;
+  padding: 0.5rem 0;
   flex-wrap: wrap;
 }
 
@@ -121,6 +121,7 @@ a:hover {
   align-items: flex-start;
   gap: 0.25rem;
   color: inherit;
+  margin-right: 0.25rem;
 }
 
 .brand__home {
@@ -135,14 +136,20 @@ a:hover {
   color: inherit;
 }
 
+.brand__home:hover .brand__mark {
+  box-shadow: 0 2px 10px rgba(40, 36, 91, 0.18);
+}
+
 .brand__mark {
-  width: 80px;
-  height: 80px;
+  width: 64px;
+  height: 64px;
   flex-shrink: 0;
   object-fit: contain;
   background: #ffffff;
   border-radius: 50%;
-  padding: 2px;
+  padding: 3px;
+  box-shadow: 0 1px 6px rgba(40, 36, 91, 0.12);
+  transition: box-shadow 0.2s ease;
 }
 
 .brand__text {
@@ -154,16 +161,16 @@ a:hover {
 .brand__name {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
-  line-height: 1.3;
+  font-size: clamp(0.78rem, 1.3vw, 0.95rem);
+  line-height: 1.25;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--navy);
 }
 
 .brand__uni {
-  font-size: 0.82rem;
-  line-height: 1.35;
+  font-size: 0.7rem;
+  line-height: 1.3;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   font-weight: 600;
@@ -210,23 +217,48 @@ a:hover {
 /* Hero */
 .hero {
   position: relative;
-  background:
-    linear-gradient(135deg, rgba(26, 23, 64, 0.94), rgba(40, 36, 91, 0.88)),
-    radial-gradient(ellipse at 80% 20%, rgba(153, 1, 2, 0.35), transparent 50%),
-    var(--navy-deep);
-  color: var(--white);
+  background: #eef3f8;
+  color: var(--navy);
   padding: clamp(3.5rem, 8vw, 5.5rem) 0 clamp(3rem, 6vw, 4.5rem);
   overflow: hidden;
+  border-bottom: 4px solid transparent;
+  border-image: linear-gradient(90deg, var(--yellow), var(--red)) 1;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: -100px 0 -60px;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero__bg-media {
+  position: absolute;
+  inset: 0;
+  background: url("../assets/pics/hero-innovation.jpg") center / cover no-repeat;
+  filter: blur(3px) brightness(1.12) contrast(1.08) saturate(1.05);
+  transform: scale(1.12);
 }
 
 .hero::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--yellow), var(--red));
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(238, 243, 248, 0.38) 50%,
+    rgba(40, 36, 91, 0.12) 100%
+  );
+  pointer-events: none;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 2;
 }
 
 .hero__eyebrow {
@@ -235,7 +267,7 @@ a:hover {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--yellow);
+  color: var(--red);
   margin-bottom: 0.75rem;
 }
 
@@ -286,7 +318,7 @@ a:hover {
   align-self: flex-end;
   text-align: right;
   max-width: 22ch;
-  color: var(--yellow);
+  color: var(--red);
   font-size: 0.92em;
   letter-spacing: 0.04em;
 }
@@ -335,8 +367,25 @@ a:hover {
   font-size: 1.05rem;
   max-width: 38rem;
   margin: 0 0 1.75rem;
-  opacity: 0.92;
+  color: var(--text-muted);
   line-height: 1.7;
+}
+
+.hero .btn--ghost {
+  color: var(--navy);
+  border-color: rgba(40, 36, 91, 0.45);
+}
+
+.hero .btn--ghost:hover {
+  color: var(--white);
+  background: var(--navy);
+  border-color: var(--navy);
+}
+
+.hero .btn--primary:hover {
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
 }
 
 .cta-row {
@@ -658,75 +707,63 @@ a:hover {
 }
 
 /* Services */
-.service-grid {
+.offer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
+  counter-reset: offer;
 }
 
 @media (max-width: 800px) {
-  .service-grid {
+  .offer-list {
     grid-template-columns: 1fr 1fr;
   }
 }
 
 @media (max-width: 520px) {
-  .service-grid {
+  .offer-list {
     grid-template-columns: 1fr;
   }
 }
 
-.service {
-  padding: 1.25rem 1.15rem;
+.offer {
+  position: relative;
+  padding: 1.25rem 1.15rem 1.25rem 1.15rem;
   border-left: 3px solid var(--navy);
   background: var(--white);
-}
-
-.section--alt .service {
-  background: var(--white);
   box-shadow: 0 1px 0 rgba(40, 36, 91, 0.06);
+  counter-increment: offer;
 }
 
-.service h3 {
+.offer::before {
+  content: counter(offer) ".";
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--red);
+  margin-bottom: 0.35rem;
+}
+
+.offer h3 {
   font-family: var(--font-display);
   font-size: 0.95rem;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--navy);
   margin: 0 0 0.45rem;
+  line-height: 1.35;
 }
 
-.service p {
+.offer p {
   margin: 0;
   font-size: 0.9rem;
   color: var(--text-muted);
 }
 
-/* Facilities (under services) */
-.facilities {
-  margin-top: 2.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(40, 36, 91, 0.12);
-}
-
-.facilities__head {
-  margin-bottom: 1.25rem;
-}
-
-.facilities__title {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--navy);
-  margin: 0.25rem 0 0.5rem;
-}
-
-.facilities__intro {
-  margin: 0;
-  max-width: 40rem;
-  font-size: 0.95rem;
-  color: var(--text-muted);
-}
-
+/* Facilities */
 .facilities-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -741,7 +778,7 @@ a:hover {
 
 .facilities-block {
   padding: 1.15rem 1.1rem;
-  background: var(--white);
+  background: var(--surface);
   border-left: 3px solid var(--yellow);
 }
 
@@ -787,13 +824,20 @@ a:hover {
   border-left: 3px solid var(--red);
 }
 
+.startup-card__identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
 .startup-card__logo {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 4.5rem;
   height: 4.5rem;
-  margin-bottom: 1rem;
   background: var(--navy);
   border-radius: var(--radius);
 }
@@ -817,7 +861,7 @@ a:hover {
   font-size: 1.2rem;
   font-weight: 700;
   color: var(--navy);
-  margin: 0 0 1rem;
+  margin: 0;
   line-height: 1.3;
 }
 
@@ -840,6 +884,49 @@ a:hover {
   text-transform: uppercase;
   color: var(--navy);
   margin-bottom: 0.2rem;
+}
+
+/* Focus areas */
+.focus-areas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem;
+}
+
+@media (max-width: 700px) {
+  .focus-areas {
+    grid-template-columns: 1fr;
+  }
+}
+
+.focus-area {
+  padding: 1.25rem 1.15rem;
+  background: var(--surface);
+  border-left: 3px solid var(--navy);
+}
+
+.focus-area:first-child {
+  grid-column: 1 / -1;
+}
+
+.focus-area h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 0.5rem;
+  line-height: 1.3;
+}
+
+.focus-area p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.focus-area .focus-list {
+  margin-top: 0.85rem;
 }
 
 /* Focus chips */
@@ -1098,6 +1185,33 @@ a:hover {
   border-bottom-color: var(--white);
 }
 
+.contact-interest {
+  margin-top: 1rem;
+  max-width: 36rem;
+}
+
+.contact-interest .contact-note {
+  margin: 0 !important;
+}
+
+.contact-interest__list {
+  margin: 0.65rem 0 0;
+  padding-left: 1.25rem;
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  opacity: 0.95;
+}
+
+.contact-interest__list li {
+  margin-bottom: 0.4rem;
+  padding-left: 0.15rem;
+}
+
+.contact-interest__list li:last-child {
+  margin-bottom: 0;
+}
+
 /* Mentors */
 .mentor-grid {
   list-style: none;
@@ -1286,7 +1400,8 @@ a:hover {
 .site-footer__inner {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   gap: 0.75rem;
 }
 

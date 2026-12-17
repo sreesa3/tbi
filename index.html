@@ -28,8 +28,8 @@
             <img
               class="brand__mark"
               src="assets/logos/scsvmv-logo.png"
-              width="80"
-              height="80"
+              width="64"
+              height="64"
               alt="Sri Chandrasekharendra Saraswathi Viswa Mahavidyalaya"
             />
             <span class="brand__text">
@@ -46,7 +46,7 @@
         <nav aria-label="Page sections">
           <ul class="nav">
             <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
+            <li><a href="#services">What you get</a></li>
             <li><a href="startups.html">Startups</a></li>
             <!-- <li><a href="#apply">Apply</a></li> -->
             <li><a href="#contact">Contact</a></li>
@@ -59,6 +59,9 @@
 
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__bg" aria-hidden="true">
+          <div class="hero__bg-media"></div>
+        </div>
         <div class="container">
           <p class="hero__eyebrow">KSRF · Technology Business Incubator</p>
           <h1 id="hero-title" class="hero__title">
@@ -208,100 +211,97 @@
       <section class="section section--alt" id="services" aria-labelledby="services-title">
         <div class="container">
           <header class="section__head reveal">
-            <p class="section__label">What we offer</p>
             <h2 id="services-title">What You Get at KSRF TBI</h2>
-            <p class="section__intro">
-              Infrastructure, prototyping, mentorship, funding facilitation, technology
-              partnerships and industry connect — across the startup journey.
-            </p>
           </header>
-          <div class="service-grid">
-            <article class="service reveal">
+          <ol class="offer-list">
+            <li class="offer reveal">
               <h3>Infrastructure &amp; Workspace</h3>
               <p>
                 Dedicated incubation space, office facilities, meeting rooms, university
                 infrastructure and laboratory access.
               </p>
-            </article>
-            <article class="service reveal">
+            </li>
+            <li class="offer reveal">
               <h3>Product Development &amp; Prototyping</h3>
               <p>
                 Access to technical expertise, engineering facilities, 3D printing, drone
                 facilities and prototyping support.
               </p>
-            </article>
-            <article class="service reveal">
+            </li>
+            <li class="offer reveal">
               <h3>Mentorship &amp; Business Advisory</h3>
               <p>
                 Experienced entrepreneurs, industry leaders, domain experts, finance, legal
                 and company-secretarial advisors.
               </p>
-            </article>
-            <article class="service reveal">
+            </li>
+            <li class="offer reveal">
               <h3>Funding &amp; Investor Connect</h3>
               <p>
                 Assistance in identifying and applying for suitable government grants, seed
                 funding programmes and investor networks.
               </p>
-            </article>
-            <article class="service reveal">
+            </li>
+            <li class="offer reveal">
               <h3>Technology Partnerships</h3>
               <p>
                 Access to relevant technology platforms, software, cloud credits and industry
                 technology partners, subject to partner eligibility.
               </p>
-            </article>
-            <article class="service reveal">
+            </li>
+            <li class="offer reveal">
               <h3>Industry Connect &amp; Market Access</h3>
               <p>
                 Corporate problem statements, pilot opportunities, industry collaborations,
                 customer introductions and business development support.
               </p>
-            </article>
-          </div>
+            </li>
+          </ol>
+        </div>
+      </section>
 
-          <div class="facilities reveal" id="facilities">
-            <header class="facilities__head">
-              <p class="section__label">On campus</p>
-              <h3 class="facilities__title">Facilities at KSRF TBI</h3>
-              <p class="facilities__intro">
-                Infrastructure and shared amenities available to incubatees, subject to
-                availability — plus mentoring and ecosystem support.
-              </p>
-            </header>
-            <div class="facilities-grid">
-              <div class="facilities-block">
-                <h4>Workspace &amp; basics</h4>
-                <ul>
-                  <li>Incubation cell cubicle / plug-and-play workstation seats</li>
-                  <li>Internet connectivity</li>
-                  <li>Standard power points</li>
-                  <li>Shareable meeting rooms</li>
-                  <li>Common reception and visitor seating</li>
-                </ul>
-              </div>
-              <div class="facilities-block">
-                <h4>Shared campus amenities</h4>
-                <ul>
-                  <li>Laboratory facilities (where applicable)</li>
-                  <li>Meeting / conference room with projector</li>
-                  <li>SCSVMV library access</li>
-                  <li>Pantry</li>
-                  <li>Sports amenities</li>
-                  <li>Incubatee ID card</li>
-                </ul>
-              </div>
-              <div class="facilities-block">
-                <h4>Mentoring &amp; support</h4>
-                <ul>
-                  <li>Faculty mentoring</li>
-                  <li>Business mentoring</li>
-                  <li>Legal and financial advisory support</li>
-                  <li>Investor connect</li>
-                  <li>Industry networking</li>
-                  <li>Workshops, entrepreneurship programmes and demo day</li>
-                </ul>
-              </div>
+      <section class="section" id="facilities" aria-labelledby="facilities-title">
+        <div class="container">
+          <header class="section__head reveal">
+            <p class="section__label">On campus</p>
+            <h2 id="facilities-title">Facilities at KSRF TBI</h2>
+            <p class="section__intro">
+              Infrastructure and shared amenities available to incubatees, subject to
+              availability — plus mentoring and ecosystem support.
+            </p>
+          </header>
+          <div class="facilities-grid reveal">
+            <div class="facilities-block">
+              <h4>Workspace &amp; basics</h4>
+              <ul>
+                <li>Incubation cell cubicle / plug-and-play workstation seats</li>
+                <li>Internet connectivity</li>
+                <li>Standard power points</li>
+                <li>Shareable meeting rooms</li>
+                <li>Common reception and visitor seating</li>
+              </ul>
+            </div>
+            <div class="facilities-block">
+              <h4>Shared campus amenities</h4>
+              <ul>
+                <li>Laboratory facilities (where applicable)</li>
+                <li>Meeting / conference room with projector</li>
+                <li>SCSVMV library access</li>
+                <li>Pantry</li>
+                <li>Sports amenities</li>
+                <li>Incubatee ID card</li>
+              </ul>
+            </div>
+            <div class="facilities-block">
+              <h4>Mentoring &amp; support</h4>
+              <ul>
+                <li>Faculty mentoring</li>
+                <li>Business mentoring</li>
+                <li>Legal and financial advisory support</li>
+                <li>Investor connect</li>
+                <li>Industry networking</li>
+                <li>Workshops, entrepreneurship programmes and demo day</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -312,29 +312,54 @@
           <header class="section__head reveal">
             <p class="section__label">Domains</p>
             <h2 id="focus-title">Focus areas</h2>
-            <p class="section__intro">
-              Innovation &amp; technology across priority domains, plus Campus to Startup
-              for SCSVMV students (from 2nd year onwards) and faculty, Corporate Innovation
-              &amp; Industry Connect for company problem statements, and a growing community
-              of workshops, bootcamps, investor meets and mentoring programmes. Companies can
-              submit business and technology challenges for startups, researchers and students
-              to solve.
-            </p>
           </header>
-          <ul class="focus-list reveal">
-            <li class="accent">AI</li>
-            <li class="accent">DeepTech</li>
-            <li class="accent">SaaS</li>
-            <li>Healthcare</li>
-            <li>Ayurveda</li>
-            <li>Manufacturing</li>
-            <li>Automotive</li>
-            <li>AgriTech</li>
-            <li class="accent">Robotics</li>
-            <li class="accent">Drones</li>
-            <li>Textile Technology</li>
-            <li>Spiritual-Tech Fusion</li>
-          </ul>
+          <div class="focus-areas">
+            <article class="focus-area reveal">
+              <h3>Innovation &amp; Technology</h3>
+              <p>
+                AI, DeepTech, SaaS, Healthcare, Ayurveda, Manufacturing, Automotive,
+                AgriTech, Robotics, Drones, Textile Technology and Spiritual-Tech Fusion.
+              </p>
+              <ul class="focus-list">
+                <li class="accent">AI</li>
+                <li class="accent">DeepTech</li>
+                <li class="accent">SaaS</li>
+                <li>Healthcare</li>
+                <li>Ayurveda</li>
+                <li>Manufacturing</li>
+                <li>Automotive</li>
+                <li>AgriTech</li>
+                <li class="accent">Robotics</li>
+                <li class="accent">Drones</li>
+                <li>Textile Technology</li>
+                <li>Spiritual-Tech Fusion</li>
+              </ul>
+            </article>
+            <article class="focus-area reveal">
+              <h3>Campus to Startup</h3>
+              <p>
+                A dedicated initiative for SCSVMV students (from 2nd year onwards) and
+                faculty to transform innovative projects and research into startups —
+                through entrepreneurship challenges, innovation competitions and student
+                startup stories.
+              </p>
+            </article>
+            <article class="focus-area reveal">
+              <h3>Corporate Innovation &amp; Industry Connect</h3>
+              <p>
+                We invite companies to share their unsolved business problems and
+                collaborate with startups, students and researchers.
+              </p>
+            </article>
+            <article class="focus-area reveal">
+              <h3>Events, Programs &amp; Startup Community</h3>
+              <p>
+                Various items in the works include innovation workshops, bootcamps,
+                investor meets, startup summits, mentoring sessions and entrepreneurship
+                development programs.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -444,15 +469,26 @@
                   <p class="contact-name">Mr. Chaitanya</p>
                 </li>
               </ul>
-              <p class="contact-note">
-                Please email
-                <a href="mailto:incubator@kanchiuniv.ac.in">incubator@kanchiuniv.ac.in</a>
-                and
-                <a href="mailto:ksrftbi@kanchiuniv.ac.in">ksrftbi@kanchiuniv.ac.in</a>
-                with your interest to incubate your idea or startup, become a mentor at KSRF
-                TBI, partner with KSRF TBI to help startups with something useful to them, or
-                share a problem statement from corporate for innovators to ideate.
-              </p>
+              <div class="contact-interest">
+                <p class="contact-note">
+                  Please email
+                  <a href="mailto:incubator@kanchiuniv.ac.in">incubator@kanchiuniv.ac.in</a>
+                  and
+                  <a href="mailto:ksrftbi@kanchiuniv.ac.in">ksrftbi@kanchiuniv.ac.in</a>
+                  with your interest:
+                </p>
+                <ol class="contact-interest__list">
+                  <li>To incubate your idea or startup</li>
+                  <li>Become a mentor at KSRF TBI</li>
+                  <li>
+                    Partner with KSRF TBI to help startups with something useful to them
+                  </li>
+                  <li>
+                    Share a problem statement from corporate (for innovators to ideate)
+                  </li>
+                  <li>Any other — please specify</li>
+                </ol>
+              </div>
             </div>
             <div class="cta-row">
               <a

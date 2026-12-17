@@ -45,6 +45,34 @@
     });
   }
 
+  /** Subtle top→down parallax on the hero background while scrolling. */
+  function heroParallax() {
+    var bg = document.querySelector(".hero__bg");
+    if (!bg) return;
+    if (reduceMotion) return;
+
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      var y = window.scrollY || window.pageYOffset || 0;
+      // Image drifts downward as the page scrolls (visible while hero is on screen).
+      var shift = Math.min(120, y * 0.45);
+      bg.style.transform = "translate3d(0, " + shift + "px, 0)";
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    update();
+  }
+
   /** Logo / #top: always smooth-scroll (sticky header target used to no-op). */
   function scrollToTopOnBrand() {
     var home = document.querySelector(".brand__home");
@@ -72,11 +100,13 @@
     document.addEventListener("DOMContentLoaded", function () {
       revealOnScroll();
       hardenExternalAnchors();
+      heroParallax();
       scrollToTopOnBrand();
     });
   } else {
     revealOnScroll();
     hardenExternalAnchors();
+    heroParallax();
     scrollToTopOnBrand();
   }
 })();
